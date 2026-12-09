@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triplet-classifier"
+version = "0.1.0"
+description = "ResNet18 training and transfer learning for astronomical triplet cutouts (transient vs bogus, sn/var/bogus)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SCANN / MHP contributors" }]
+keywords = ["astronomy", "transient", "classification", "ResNet", "triplet"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "numpy",
+    "pillow",
+    "scikit-learn",
+    "torch",
+    "torchvision",
+    "pyyaml",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+triplet-train = "triplet_classifier.train_triplet:main"
+triplet-train-hmt = "triplet_classifier.hmt_finetune:main"
+triplet-train-next = "triplet_classifier.training:main"
+triplet-mean-std = "triplet_classifier.calc_mean_std:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
