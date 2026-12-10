@@ -1,5 +1,7 @@
 # triplet-classifier
 
+**简体中文** · [English](README.en.md)
+
 三联图（transient triplet）分类的训练工具箱：ResNet18 从零训练 + 迁移微调。
 
 三个入口：
@@ -34,7 +36,7 @@ pip install -e .
 pip install -e ".[test]"
 ```
 
-需要 PyTorch。CPU 可跑，CUDA 更快（`--device auto` 自动选，CUDA 不可用时不会偷偷换设备，会明确报错）。
+需要 PyTorch。CPU 可跑，CUDA 更快：`--device auto` 自动选择；显式指定 `cuda` 但不可用时会明确报错，不会偷偷换设备。
 
 ## 快速开始
 
