@@ -66,8 +66,7 @@ triplet-train-hmt --data ./data/hmt_snvar --checkpoint ./checkpoint.pth --out ./
   panels only, never previews with crosshairs, titles or borders;
 - **Split to prevent leakage**: when there is enough data use
   `--split-mode day` or `field` instead of a random split;
-- model weights and datasets are **not** published with the repository; prepare
-  or train your own.
+- the repository contains no model weights or datasets; prepare or train your own.
 
 ## Tests
 
@@ -77,12 +76,6 @@ pytest
 
 The geometry tests use synthetic triplets against the old implementation,
 pinning both the 540x180 and 240x80 read paths.
-
-## Provenance
-
-Extracted from the SCANN/MHP workspace's `psptrain/` and `shared/model/`, with
-workspace paths and production-pipeline dependencies removed. Contains no
-observation data, model weights or credentials.
 
 ## License
 
